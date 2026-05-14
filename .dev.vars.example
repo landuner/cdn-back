@@ -1,0 +1,17 @@
+# 复制本文件为 .dev.vars 后填入真实值；.dev.vars 仅在 `wrangler dev` 本地生效，且已被 .gitignore 忽略，不会进入仓库。
+# 部署到 Cloudflare 时，请改用 `npx wrangler secret put <NAME>` 配置敏感值。
+
+# ===== 必填（敏感，部署时建议改用 secret）=====
+# GitHub Personal Access Token，建议使用 fine-grained PAT，仅授予目标仓库的 Contents: Read and write
+GITHUB_TOKEN=ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+
+# ===== 可选：接口鉴权 =====
+# 配置后，调用方必须带 Authorization: Bearer <AUTH_KEY>
+# 强烈建议生产环境一定要配，否则任何能访问 Worker 的人都能用你的 GITHUB_TOKEN 推仓库
+AUTH_KEY=please-change-me
+
+# ===== 可选：默认值（请求体里同名字段会覆盖）=====
+GITHUB_OWNER=your-username-or-org
+GITHUB_REPO=your-default-repo
+GITHUB_DEFAULT_PATH=
+GITHUB_DEFAULT_BRANCH=
